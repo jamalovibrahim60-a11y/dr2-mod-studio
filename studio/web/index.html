@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DR2 Mod Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>DR2 Mod Studio</h1>
+  <span id="modName" class="tag" hidden></span>
+  <button id="folder" class="plain" title="Choose a different game folder"></button>
+  <p id="status" role="status"></p>
+  <button id="restore">Restore original game</button>
+  <button id="apply" class="primary">Apply to game</button>
+</header>
+
+<main id="workspace" hidden>
+  <nav aria-label="File types">
+    <div id="tabs"></div>
+    <div class="share">
+      <button id="export" class="plain">Export my mod</button>
+      <button id="import" class="plain">Import a mod</button>
+      <button id="quit" class="plain">Quit</button>
+      <input id="importFile" type="file" accept=".zip" hidden>
+    </div>
+  </nav>
+
+  <section class="browser">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search by file name, for example bustup or bgm" aria-label="Search files">
+      <select id="wad" aria-label="Archive"></select>
+    </div>
+    <p id="summary"></p>
+    <div id="list"></div>
+    <button id="more" hidden>Show more</button>
+  </section>
+
+  <aside id="detail" aria-live="polite"></aside>
+</main>
+
+<main id="welcome" hidden>
+  <div class="welcome">
+    <h2>Where is the game installed?</h2>
+    <p>In Steam, right-click Danganronpa 2, then Manage, then Browse local files. Copy that folder's address and paste it here.</p>
+    <div id="candidates"></div>
+    <form id="openForm">
+      <input id="path" aria-label="Game folder" placeholder="C:\Program Files (x86)\Steam\steamapps\common\Danganronpa 2 Goodbye Despair">
+      <button class="primary">Open folder</button>
+    </form>
+    <div id="dirs"></div>
+    <button id="back" class="plain" hidden>Back to my files</button>
+  </div>
+</main>
+
+<dialog id="importDialog" aria-labelledby="importTitle">
+  <form method="dialog">
+    <h2 id="importTitle">Import <span id="importName"></span></h2>
+    <p>Your mod already has changes. Where should the imported ones go?</p>
+    <button value="current" class="choice" autofocus>
+      <strong>Add to my current mod</strong>
+      <span>The imported files join your list. If the imported mod changes a file you already changed, the imported version replaces yours.</span>
+    </button>
+    <button value="new" class="choice">
+      <strong>Open in a new window</strong>
+      <span>Keeps it separate, so nothing of yours changes. The game can only use one mod at a time: whichever window you press Apply to game in last.</span>
+    </button>
+    <button value="cancel" class="plain">Cancel</button>
+  </form>
+</dialog>
+
+<div id="toasts" aria-live="assertive"></div>
+<script src="app.js"></script>
+</body>
+</html>

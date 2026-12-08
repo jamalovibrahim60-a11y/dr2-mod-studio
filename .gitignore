@@ -1,0 +1,9 @@
+# Your own mod data: copies of pictures and sounds that come from the game
+my_mod/
+imported_mods/
+# Game files and backups must never be uploaded
+*.wad
+*.modstudio-backup
+*.modstudio-backup.tmp
+__pycache__/
+*.pyc
